@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OLA NIGA</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:80px;
+}
+
+#contador{
+    font-size:24px;
+    margin:20px;
+}
+
+#mensaje{
+    font-size:22px;
+    margin:20px;
+}
+
+#boton{
+    position:absolute;
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+
+#final{
+    display:none;
+    margin-top:40px;
+}
+
+#final img{
+    width:350px;
+    max-width:80%;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,255,255,.4);
+}
+</style>
+</head>
+<body>
+
+<h1>ola</h1>
+
+<p id="contador">Intentos: 0</p>
+
+<p id="mensaje">
+Haz clic en el botón para cerrar esta ventana.
+</p>
+
+<button id="boton">Cerrar</button>
+
+<div id="final">
+    <h2>Solo te quiero recordar esto:</h2>
+
+    <!-- CAMBIA LA IMAGEN -->
+    <img src="https://i.postimg.cc/tRnf0pxb/nk-image-edit-caption-bhfgpxhw.gif">
+
+    <h3>XD</h3>
+</div>
+
+<script>
+const boton = document.getElementById("boton");
+const contador = document.getElementById("contador");
+const mensaje = document.getElementById("mensaje");
+const final = document.getElementById("final");
+
+let intentos = 0;
+
+const frases = [
+    "Te trolie",
+    "Más rápido ",
+    "Buen intento ",
+    "No te rindas ",
+    "JAJAJA",
+    "¿En serio pensabas atraparlo?",
+    "Skill issue ",
+    "Otra vez "
+];
+
+function mover() {
+    const x = Math.random() * (window.innerWidth - boton.offsetWidth - 20);
+    const y = Math.random() * (window.innerHeight - boton.offsetHeight - 20);
+
+    boton.style.left = x + "px";
+    boton.style.top = y + "px";
+}
+
+boton.addEventListener("mouseover", () => {
+
+    intentos++;
+
+    contador.textContent = "Intentos: " + intentos;
+
+    mensaje.textContent =
+        frases[Math.floor(Math.random() * frases.length)];
+
+    mover();
+
+    if(intentos >= 20){
+        boton.style.display = "none";
+
+        document.getElementById("contador").style.display = "none";
+        document.getElementById("mensaje").style.display = "none";
+
+        final.style.display = "block";
+    }
+});
+
+mover();
+</script>
+
+</body>
+</html>
